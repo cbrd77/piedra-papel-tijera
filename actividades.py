@@ -5,22 +5,25 @@ papel
 tijera"""
 
 jugar = "s"
-
+#el while permite jugar mientras la respuesta del usuario sea "s" una vez terminado su primer intento
 while jugar == "s":
     print(REGLAS_DEl_JUEGO)
-
+#el usuario ingresa su elección
     elección_jugador = input("Ingresa tu elección: ")
 
+#se revisa si la jugada es válida, si no lo es se le pide al usuario que ingrese otra jugada
     while elección_jugador not in ["piedra", "papel", "tijera"]:
         print("Elección inválida")
         elección_jugador = input("Ingresa tu elección: ")
     print("Tu elección:", elección_jugador)
 
+#el computador elige una jugada al azar
     import random
     opciones = ["piedra", "papel", "tijera"]
     resultado = random.choice(opciones)
     print("Elección de la computadora:", resultado)
 
+#se comparan las jugadas 
     if elección_jugador == "piedra" and resultado == "tijera":
         print("Ganaste")
     elif elección_jugador == "piedra" and resultado == "papel":
@@ -42,6 +45,7 @@ while jugar == "s":
     elif elección_jugador == "tijera" and resultado == "tijera":
         print("Empate")
 
+#el programa pregunta al usuario si quiere jugar otra vez o no
     jugar = input("¿Quieres jugar otra vez? (s/n): ")
     while jugar not in ["s", "n"]:
         print("Elección inválida")
