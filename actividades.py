@@ -4,10 +4,14 @@ piedra
 papel
 tijera"""
 
+#Esta función muestra las reglas del juego
+def mostrar_menu():
+    print(REGLAS_DEl_JUEGO)
+
 jugar = "s"
 #el while permite jugar mientras la respuesta del usuario sea "s" una vez terminado su primer intento
 while jugar == "s":
-    print(REGLAS_DEl_JUEGO)
+   mostrar_menu()
 #el usuario ingresa su elección
     elección_jugador = input("Ingresa tu elección: ")
 
